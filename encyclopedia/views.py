@@ -38,8 +38,17 @@ def QueryPage(request):
     content = util.get_entry(query)
 
     if content is None:
-        return render(request, "encyclopedia/error.html", {
-            "message": "Página no encontrada"
+
+        entriesList = util.list_entries()
+        entriesFound = []
+
+        for string in entriesList:
+
+            if query in string:
+                entriesFound.append(string)
+
+        return render(request, "encyclopedia/query.html", {
+            "entries": entriesFound
             })
     
     content = markdownToHtml(query)
