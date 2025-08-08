@@ -12,9 +12,9 @@ def index(request):
         "entries": util.list_entries()
     })
 
-def EntryPage(request, titlePage):
+def EntryPage(request, tittlePage):
 
-    content = util.get_entry(titlePage)
+    content = util.get_entry(tittlePage)
 
     if content is None:
         return render(request, "encyclopedia/error.html", {
@@ -26,9 +26,9 @@ def EntryPage(request, titlePage):
     content = markdowner.convert(content)
 
     return render(request, "encyclopedia/entry.html", {
-         "tittle": titlePage,
+         "tittle": tittlePage,
          "content": content
      })
 
 
-    return HttpResponse(f"Esta deberia de ser una pagina para { titlePage }")
+    return HttpResponse(f"Esta deberia de ser una pagina para { tittlePage }")
