@@ -1,0 +1,27 @@
+# .gitignore para proyecto Django (CS50 Web)
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# Base de datos local
+/db.sqlite3
+
+# Archivos de configuración del editor
+.vscode/
+.idea/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Migraciones compiladas
+**/migrations/__pycache__/
