@@ -44,7 +44,7 @@ def QueryPage(request):
 
         for string in entriesList:
 
-            if query in string:
+            if query.lower() in string.lower():
                 entriesFound.append(string)
 
         return render(request, "encyclopedia/query.html", {
