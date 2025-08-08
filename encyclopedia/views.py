@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
 
 # Biblioteca para pasar archivos de textos a markdown
@@ -12,21 +12,17 @@ def index(request):
         "entries": util.list_entries()
     })
 
-def EntryPage(request, tittlePage):
-
-    content = util.get_entry(tittlePage)
-
+def EntryPage(request, title):
+    content = util.get_entry(title)
     if content is None:
         return render(request, "encyclopedia/error.html", {
             "message": "Página no encontrada"
-            })
-    
-    content = markdownToHtml(tittlePage)
-
+        })
+    content = markdownToHtml(title)
     return render(request, "encyclopedia/entry.html", {
-         "tittle": tittlePage,
-         "content": content
-     })
+        "title": title,
+        "content": content
+    })
 
 # En esta funcion, debe de retornar un listado de busqueda con palabras similares a la consulta si no se encuentra
 # En caso contrario solo lo redirigimos
@@ -54,16 +50,27 @@ def QueryPage(request):
     content = markdownToHtml(query)
 
     return render(request, "encyclopedia/entry.html", {
-        "tittle": query,
+        "title": query,
         "content": content
     })
 
-def markdownToHtml(tittle):
+def NewPage(request):
+    if request.method == "POST":
+        title = request.POST.get("title")
+        content = request.POST.get("content")
+        if util.get_entry(title):
+            # Si ya existe una entrada con ese título entonces mandamos un mensaje de error
+            return render(request, "encyclopedia/new.html", {
+                "error": "¡Ya existe una entrada con ese título!",
+                "title": title,
+                "content": content
+            })
+        util.save_entry(title, content)
+        return redirect('EntryPage', title=title)
+    return render(request, "encyclopedia/new.html")
 
-    content = util.get_entry(tittle)
-
+def markdownToHtml(title):
+    content = util.get_entry(title)
     markdowner = Markdown()
-
     content = markdowner.convert(content)
-
     return content
