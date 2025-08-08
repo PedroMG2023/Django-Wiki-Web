@@ -21,14 +21,40 @@ def EntryPage(request, tittlePage):
             "message": "Página no encontrada"
             })
     
-    markdowner = Markdown()
-
-    content = markdowner.convert(content)
+    content = markdownToHtml(tittlePage)
 
     return render(request, "encyclopedia/entry.html", {
          "tittle": tittlePage,
          "content": content
      })
 
+# En esta funcion, debe de retornar un listado de busqueda con palabras similares a la consulta si no se encuentra
+# En caso contrario solo lo redirigimos
 
-    return HttpResponse(f"Esta deberia de ser una pagina para { tittlePage }")
+def QueryPage(request):
+
+    query = request.GET.get("q")
+
+    content = util.get_entry(query)
+
+    if content is None:
+        return render(request, "encyclopedia/error.html", {
+            "message": "Página no encontrada"
+            })
+    
+    content = markdownToHtml(query)
+
+    return render(request, "encyclopedia/entry.html", {
+        "tittle": query,
+        "content": content
+    })
+
+def markdownToHtml(tittle):
+
+    content = util.get_entry(tittle)
+
+    markdowner = Markdown()
+
+    content = markdowner.convert(content)
+
+    return content
