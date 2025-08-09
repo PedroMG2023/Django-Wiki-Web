@@ -5,6 +5,7 @@ from . import views
 urlpatterns = [
     path("", views.index, name="index"),
     path('<str:title>', views.EntryPage, name="EntryPage"),
+    path('wiki/<str:link>', views.wikiLink, name="wikiLink"),
     path("search/", views.QueryPage, name="search"),
     path("new/", views.NewPage, name="new"),
     path("edit/<str:title>", views.EditPage, name="edit"),

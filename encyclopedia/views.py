@@ -25,6 +25,18 @@ def EntryPage(request, title):
         "content": content
     })
 
+def wikiLink(request, link):
+    content = util.get_entry(link)
+    if content is None:
+        return render(request, "encyclopedia/error.html", {
+            "message": "Página no encontrada"
+        })
+    content = markdownToHtml(link)
+    return render(request, "encyclopedia/entry.html", {
+        "title": link,
+        "content": content
+    })
+
 # En esta funcion, debe de retornar un listado de busqueda con palabras similares a la consulta si no se encuentra
 # En caso contrario solo lo redirigimos
 
