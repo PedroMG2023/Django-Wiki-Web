@@ -30,38 +30,41 @@ wiki/
 
 ## Requisitos
 
-- Python 3.8+
-- Django 4.x
-- markdown2
+- Python 3.8+ [Instalacion en Windows](https://www.python.org/downloads/windows/) / Ubuntu ya lo trae por defecto
+- git [Instalacion en Windows](https://git-scm.com/) / Ubuntu ya lo trae por defecto
+- Django 4.x (Instalacion en los siguientes comandos)
+- markdown2 (Instalacion en los siguientes comandos)
 
 ## Instalación en Windows
-
-1. **Clona el repositorio:**
+0. Se recomienda hacer los siguientes comando usando el **cmd**, ya que el terminal predeterminado de windows almenos en mi caso ejecutaba powershell y tiene ciertas restricciones
+   con ejecutar scripts como el venv/bin/activate
+   
+2. **Clona el repositorio:**
    ```cmd
    git clone https://github.com/PedroMG2023/cs50w-project1.git
    cd cs50w-project1\wiki
    ```
 
-2. **Crea y activa un entorno virtual:**
+3. **Crea y activa un entorno virtual:**
    ```cmd
    python -m venv venv
    venv\Scripts\activate
    ```
 
-3. **Instala las dependencias:**
+4. **Instala las dependencias:**
    ```cmd
    pip install -r requirements.txt
    REM Si no tienes requirements.txt, instala manualmente:
    pip install django markdown2
    ```
 
-4. **Realiza migraciones y ejecuta el servidor:**
+5. **Realiza migraciones y ejecuta el servidor:**
    ```cmd
    python manage.py migrate
    python manage.py runserver
    ```
 
-5. **Accede a la aplicación:**
+6. **Accede a la aplicación:**
    Abre tu navegador en [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
 ## Instalación (Linux/Ubuntu)
