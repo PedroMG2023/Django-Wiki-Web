@@ -1,5 +1,5 @@
 <img src="https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_971,h_512/https://web50xni.code-fu.net.ni/wp-content/uploads/2024/05/web50.png" alt="Description" width="500" height="300">
-
+<img src= "https://blueshelltech.com/media/2021/05/python-django-1024x576.jpg" alt="Description" width="500" height="300">
 # Wiki - CS50W Project 1
 
 Proyecto de Wiki desarrollado como parte del curso CS50W de Harvard. Permite crear, editar, buscar y visualizar páginas en formato Markdown, similar a una wiki colaborativa.
