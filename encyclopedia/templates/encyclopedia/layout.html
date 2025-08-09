@@ -2,27 +2,34 @@
 
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="es">
     <head>
         <title>{% block title %}{% endblock %}</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
         <link href="{% static 'encyclopedia/styles.css' %}" rel="stylesheet">
+
+        <!-- roboto google fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     </head>
     <body>
         <div class="row">
             <div class="sidebar col-lg-2 col-md-3">
-                <h2>Wiki</h2>
+                <div class="web50-title">Web50</div>
+                <div class="wiki-subtitle">Wiki</div>
+                <hr>
                 <form action="{% url 'search' %}" method="get">
                     <input class="search" type="text" name="q" placeholder="Search Encyclopedia">
                 </form>
                 <div>
-                    <a href="{% url 'index' %}">Home</a>
+                    <strong><a href="{% url 'index' %}">Home</a></strong>
                 </div>
                 <div>
-                    <a href="{% url 'new' %}">Create New Page</a>
+                    <strong><a href="{% url 'new' %}">Create New Page</a></strong>
                 </div>
                 <div>
-                    <a href="{% url 'random' %}">Random Page</a>
+                    <strong><a href="{% url 'random' %}">Random Page</a></strong>
                 </div>
                 {% block nav %}
                 {% endblock %}
@@ -32,6 +39,5 @@
                 {% endblock %}
             </div>
         </div>
-
     </body>
 </html>
