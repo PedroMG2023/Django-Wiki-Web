@@ -59,7 +59,7 @@ def NewPage(request):
         title = request.POST.get("title")
         content = request.POST.get("content")
         if util.get_entry(title):
-            # Si ya existe una entrada con ese título entonces mandamos un mensaje de error
+            # Si ya existe una entrada con ese título entonces mandamos
             return render(request, "encyclopedia/new.html", {
                 "error": "¡Ya existe una entrada con ese título!",
                 "title": title,
@@ -68,6 +68,14 @@ def NewPage(request):
         util.save_entry(title, content)
         return redirect('EntryPage', title=title)
     return render(request, "encyclopedia/new.html")
+
+# def EditPage(request):
+#     if request.method == "POST":
+#         title = request.POST.get("title")
+#         content
+    
+
+
 
 def markdownToHtml(title):
     content = util.get_entry(title)
