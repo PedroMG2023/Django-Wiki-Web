@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
+import random
 
 # Biblioteca para pasar archivos de textos a markdown
 from markdown2 import Markdown
@@ -59,7 +60,7 @@ def NewPage(request):
         title = request.POST.get("title")
         content = request.POST.get("content")
         if util.get_entry(title):
-            # Si ya existe una entrada con ese título entonces mandamos un mensaje de error
+            # Si ya existe una entrada con ese título entonces mandamos
             return render(request, "encyclopedia/new.html", {
                 "error": "¡Ya existe una entrada con ese título!",
                 "title": title,
@@ -68,6 +69,34 @@ def NewPage(request):
         util.save_entry(title, content)
         return redirect('EntryPage', title=title)
     return render(request, "encyclopedia/new.html")
+
+def EditPage(request, title):
+    if request.method == "POST":
+        content = request.POST.get("content")
+        util.save_entry(title, content)
+        return redirect('EntryPage', title=title)
+    # GET: mostrar formulario con contenido actual
+    content = util.get_entry(title)
+    if content is None:
+        return render(request, "encyclopedia/error.html", {
+            "message": "La página no existe"
+        })
+    return render(request, "encyclopedia/edit.html", {
+        "title": title,
+        "content": content
+    })
+
+def RandomPage(request):
+    entries = util.list_entries()
+    if not entries:
+        return render(request, "encyclopedia/error.html", {
+            "message": "No hay entradas disponibles."
+        })
+    random_entry = random.choice(entries)
+    return redirect('EntryPage', title=random_entry)
+    
+
+
 
 def markdownToHtml(title):
     content = util.get_entry(title)
