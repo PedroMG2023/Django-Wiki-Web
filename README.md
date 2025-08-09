@@ -1,3 +1,5 @@
+<img src="https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_971,h_512/https://web50xni.code-fu.net.ni/wp-content/uploads/2024/05/web50.png" alt="Description" width="500" height="300">
+
 # Wiki - CS50W Project 1
 
 Proyecto de Wiki desarrollado como parte del curso CS50W de Harvard. Permite crear, editar, buscar y visualizar páginas en formato Markdown, similar a una wiki colaborativa.
@@ -68,6 +70,7 @@ wiki/
    Abre tu navegador en [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
 ## Instalación (Linux/Ubuntu)
+Ya que este proyecto fue realizado en este sistema operativo🐧 los siguientes pasos difieren un poco de windows 
 
 1. **Clona el repositorio:**
    ```bash
