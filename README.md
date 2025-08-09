@@ -42,7 +42,7 @@ wiki/
 2. **Clona el repositorio:**
    ```cmd
    git clone https://github.com/PedroMG2023/cs50w-project1.git
-   cd cs50w-project1\wiki
+   cd cs50w-project1
    ```
 
 3. **Crea y activa un entorno virtual:**
