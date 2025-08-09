@@ -3,7 +3,11 @@
 {% block title %}Nueva Página{% endblock %}
 
 {% block body %}
+<div class="markdown-content">
     <h1>Crear nueva entrada</h1>
+    <div class="text-secondary mb-3">
+        <small>Recuerda: puedes agregar un título en tu Markdown usando <code># Título</code> si lo deseas.</small>
+    </div>
     {% if error %}
         <div class="alert alert-danger">{{ error }}</div>
     {% endif %}
@@ -19,4 +23,5 @@
         </div>
         <button type="submit" class="btn btn-primary">Guardar</button>
     </form>
+</div>
 {% endblock %}

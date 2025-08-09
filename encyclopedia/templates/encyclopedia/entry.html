@@ -3,9 +3,8 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block body %}
-    <h1>{{ title }}</h1>
-    <a href="{% url 'edit' title %}" class="btn btn-warning mb-3">Editar página</a>
     <div>
         {{ content|safe }}
     </div>
+    <a href="{% url 'edit' title %}" class="btn btn-primary btn-lg fab-edit">Editar entrada</a>
 {% endblock %}
