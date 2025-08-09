@@ -34,42 +34,12 @@ wiki/
 - Django 4.x
 - markdown2
 
-## Instalación (Linux/Ubuntu)
-
-1. **Clona el repositorio:**
-   ```bash
-   git clone https://github.com/tu-usuario/tu-repo.git
-   cd tu-repo/wiki
-   ```
-
-2. **Crea y activa un entorno virtual:**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
-3. **Instala las dependencias:**
-   ```bash
-   pip install -r requirements.txt
-   # Si no tienes requirements.txt, instala manualmente:
-   pip install django markdown2
-   ```
-
-4. **Realiza migraciones y ejecuta el servidor:**
-   ```bash
-   python manage.py migrate
-   python manage.py runserver
-   ```
-
-5. **Accede a la aplicación:**
-   Abre tu navegador en [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
-
 ## Instalación en Windows
 
 1. **Clona el repositorio:**
    ```cmd
-   git clone https://github.com/tu-usuario/tu-repo.git
-   cd tu-repo\wiki
+   git clone https://github.com/PedroMG2023/cs50w-project1.git
+   cd cs50w-project1\wiki
    ```
 
 2. **Crea y activa un entorno virtual:**
@@ -94,16 +64,42 @@ wiki/
 5. **Accede a la aplicación:**
    Abre tu navegador en [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
+## Instalación (Linux/Ubuntu)
+
+1. **Clona el repositorio:**
+   ```bash
+   git clone https://github.com/PedroMG2023/cs50w-project1.git
+   cd cs50w-project1/wiki
+   ```
+
+2. **Crea y activa un entorno virtual:**
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   ```
+
+3. **Instala las dependencias:**
+   ```bash
+   pip install -r requirements.txt
+   # Si no tienes requirements.txt, instala manualmente:
+   pip install django markdown2
+   ```
+
+4. **Realiza migraciones y ejecuta el servidor:**
+   ```bash
+   python manage.py migrate
+   python manage.py runserver
+   ```
+
+5. **Accede a la aplicación:**
+   Abre tu navegador en [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
 ## Uso
 
 - Crea, edita y busca páginas usando la barra lateral.
 - Las páginas se almacenan en `entries/` como archivos Markdown.
 - El diseño es responsivo y amigable, incluye un toque divertido con el pato de CS50.
 
-## Notas
-
-- No subas `db.sqlite3` ni archivos sensibles al repositorio.
-- Personaliza este README agregando capturas de pantalla, instrucciones adicionales o créditos.
 
 ---
-Proyecto realizado para CS50W Web Programming with Python and JavaScript.
+Proyecto realizado para Web50.ni Programacion con Python y JavaScript.
